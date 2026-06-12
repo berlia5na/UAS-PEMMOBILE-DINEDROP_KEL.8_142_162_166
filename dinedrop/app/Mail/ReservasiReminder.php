@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Mail;
+
+use App\Models\Reservasi;
+use Illuminate\Bus\Queueable;
+use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Content;
+use Illuminate\Mail\Mailables\Envelope;
+use Illuminate\Queue\SerializesModels;
+
+class ReservasiReminder extends Mailable
+{
+    use Queueable, SerializesModels;
+
+    public function __construct(public Reservasi $reservasi) {}
+
+    public function envelope(): Envelope
+    {
+        return new Envelope(
+            subject: '⏰ Reminder Reservasi DineDrop Besok - ' . $this->reservasi->kode_reservasi,
+        );
+    }
+
+    public function content(): Content
+    {
+        return new Content(
+            view: 'emails.reservasi-reminder',
+        );
+    }
+}
